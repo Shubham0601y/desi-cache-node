@@ -1,7 +1,7 @@
 {
-  "name": "radis-node",
+  "name": "desi-cache-node",
   "version": "0.1.1",
-  "description": "Official Node.js remote SDK for the Radis cache API",
+  "description": "Official Node.js remote SDK for the Desi Cache API",
   "type": "module",
   "main": "./src/index.js",
   "exports": {
@@ -16,7 +16,7 @@
     "node": ">=18"
   },
   "keywords": [
-    "radis",
+    "desi-cache",
     "cache",
     "redis",
     "nodejs",

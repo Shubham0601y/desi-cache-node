@@ -1,8 +1,8 @@
-export class RadisError extends Error {
+export class DesiCacheError extends Error {
   constructor(message, { status = null, cause, ...error } = {}) {
     super(message, cause ? { cause } : undefined);
 
-    this.name = "RadisError";
+    this.name = "DesiCacheError";
     this.status = status;
     this.message = message;
     Object.assign(this, error);
@@ -20,9 +20,9 @@ export class RadisError extends Error {
   }
 }
 
-export class RadisNetworkError extends RadisError {
+export class DesiCacheNetworkError extends DesiCacheError {
   constructor(message, options = {}) {
     super(message, options);
-    this.name = "RadisNetworkError";
+    this.name = "DesiCacheNetworkError";
   }
 }

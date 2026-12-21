@@ -1,15 +1,15 @@
-import { RadisError, RadisNetworkError } from "./errors.js";
+import { DesiCacheError, DesiCacheNetworkError } from "./errors.js";
 
-import { RADIS_API_BASE_URL } from "./config.js";
+import { API_BASE_URL } from "./config.js";
 
 const DEFAULT_TIMEOUT = 10000;
 const DEFAULT_API_PATH = "/api/v1/cache";
 
 /**
- * Remote client for the Radis cache API.
+ * Remote client for the Desi Cache API.
  * All TTL values are expressed in seconds. A TTL of 0 means no expiration.
  */
-export class Radis {
+export class DesiCache {
   constructor({
     clientKey,
     timeout = DEFAULT_TIMEOUT,
@@ -17,13 +17,13 @@ export class Radis {
     host,
   } = {}) {
     if (!clientKey || typeof clientKey !== "string") {
-      throw new TypeError("Radis requires a clientKey string");
+      throw new TypeError("Desi Cache requires a clientKey string");
     }
     if (!Number.isFinite(timeout) || timeout <= 0) {
       throw new TypeError("timeout must be a positive number of milliseconds");
     }
 
-    let HOST = host ? host : RADIS_API_BASE_URL;
+    let HOST = host ? host : API_BASE_URL;
     // API hostname is centrally configured in src/config.js.
     this.baseURL = `${HOST.replace(/\/+$/, "")}${DEFAULT_API_PATH}`;
     this.clientKey = clientKey;
@@ -66,12 +66,12 @@ export class Radis {
       }
 
       if (!response.ok || payload?.success === false) {
-        // throw new RadisError(payload?.message || "Radis request failed", {
+        // throw new DesiCacheError(payload?.message || "Desi Cache request failed", {
         //   status: response.status,
         //   response: response,
         //   ...payload,
         // });
-        throw new RadisError(payload?.message || "Radis request failed", {
+        throw new DesiCacheError(payload?.message || "Desi Cache request failed", {
           ...payload,
           status: response.status,
         });
@@ -79,16 +79,16 @@ export class Radis {
 
       return payload;
     } catch (error) {
-      if (error instanceof RadisError) throw error;
+      if (error instanceof DesiCacheError) throw error;
       if (error?.name === "AbortError") {
-        throw new RadisNetworkError(
+        throw new DesiCacheNetworkError(
           signal?.aborted
-            ? "Radis request was aborted"
-            : `Radis request timed out after ${this.timeout}ms`,
+            ? "Desi Cache request was aborted"
+            : `Desi Cache request timed out after ${this.timeout}ms`,
           { cause: error },
         );
       }
-      throw new RadisNetworkError("Unable to reach the Radis API", {
+      throw new DesiCacheNetworkError("Unable to reach the Desi Cache API", {
         cause: error,
       });
     } finally {
