@@ -40,12 +40,12 @@ if (!clientKey) {
   );
 }
 
-const myCache = new DesiCache({
+const dCache = new DesiCache({
   clientKey: clientKey,
   timeout: 10000,
 });
 
-export default myCache;
+export default dCache;
 ```
 
 ## Usage
@@ -53,16 +53,19 @@ export default myCache;
 All methods are asynchronous because the SDK communicates with the Desi Cache server over HTTP. Always use `await`.
 
 ```js
-await myCache.set("user:101", { name: "Ram", active: true }, 3600);
+// your configured instance
+import dCache from "./desiCache.js";
 
-const user = await myCache.get("user:101");
+await dCache.set("user:101", { name: "Ram", active: true }, 3600);
+
+const user = await dCache.get("user:101");
 console.log(user); // { name: "Ram", active: true }
 
-const exists = await myCache.exists("user:101");
-const remaining = await myCache.ttl("user:101");
+const exists = await dCache.exists("user:101");
+const remaining = await dCache.ttl("user:101");
 
-await myCache.persist("user:101");
-await myCache.del("user:101");
+await dCache.persist("user:101");
+await dCache.del("user:101");
 ```
 
 ### Available methods
@@ -88,7 +91,7 @@ await myCache.del("user:101");
 ### Multiple values
 
 ```js
-await myCache.mset(
+await dCache.mset(
   {
     "user:101": { name: "Ram" },
     "user:102": { name: "Ravi" },
@@ -96,17 +99,20 @@ await myCache.mset(
   3600,
 );
 
-const users = await myCache.mget(["user:101", "user:102"]);
-const deletedCount = await myCache.mdel(["user:101", "user:102"]);
+const users = await dCache.mget(["user:101", "user:102"]);
+const deletedCount = await dCache.mdel(["user:101", "user:102"]);
 ```
 
 ### Error handling
 
 ```js
-import DesiCache, { DesiCacheError, DesiCacheNetworkError } from "desi-cache-node";
+import DesiCache, {
+  DesiCacheError,
+  DesiCacheNetworkError,
+} from "desi-cache-node";
 
 try {
-  await myCache.set("session:1", { userId: 101 }, 900);
+  await dCache.set("session:1", { userId: 101 }, 900);
 } catch (error) {
   // if (error instanceof DesiCacheError) {
   //   console.error(error.message);
@@ -127,7 +133,7 @@ Every method accepts an optional final options object with an `AbortSignal`:
 
 ```js
 const controller = new AbortController();
-const pending = myCache.get("user:101", { signal: controller.signal });
+const pending = dCache.get("user:101", { signal: controller.signal });
 controller.abort();
 await pending;
 ```
